@@ -37,7 +37,7 @@ const avatarSizeMap = {
 
 const fontSizeMap = {
   [SizeEnum.SMALL]: 12,
-  [SizeEnum.DEFAULT]: 14,
+  [SizeEnum.DEFAULT]: 12,
   [SizeEnum.XLARGE]: 24,
 };
 

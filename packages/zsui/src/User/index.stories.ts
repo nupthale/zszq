@@ -31,7 +31,7 @@ export const Base: Story = {
       return { args, style };
     },
     template:
-      '<div :style="style"><User v-bind="args" /><User username="吴方文" /><User username="Sergio Pedercini" /><User username="石鹏飞" />',
+      '<div :style="style"><User v-bind="args" /><User username="吴方文" /><User username="Sergio Pedercini" /><User username="石鹏飞" /><User username="Admin" />',
   }),
   args: {
     username: '哈乐',

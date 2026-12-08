@@ -34,7 +34,37 @@ const colorMap = {
   },
 };
 
-const customStyle = computed(() => colorMap[props.color] || colorMap.neutral);
+const darkColorMap = {
+  neutral: {
+    color: '#000',
+    background: '#e0e0e0',
+  },
+  blue: {
+    color: '#000',
+    background: '#25b2e5',
+  },
+  red: {
+    color: '#000',
+    background: '#d14642',
+  },
+  green: {
+    color: '#000',
+    background: '#51ba43',
+  },
+  orange: {
+    color: '#000',
+    background: '#f3871b',
+  },
+};
+
+const customStyle = computed(() => {
+  // 如果html上有data-theme为dark
+  if (document.documentElement.dataset.theme === 'dark') {
+    return darkColorMap[props.color] || darkColorMap.neutral;
+  }
+
+  return colorMap[props.color] || colorMap.neutral;
+});
 </script>
 
 <style lang="less">
