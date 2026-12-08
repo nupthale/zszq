@@ -6786,7 +6786,7 @@ const _sfc_main$d = /* @__PURE__ */ vue.defineComponent({
     const props = __props;
     const avatarSizeMap = {
       [SizeEnum$1.SMALL]: 20,
-      [SizeEnum$1.DEFAULT]: 24,
+      [SizeEnum$1.DEFAULT]: 20,
       [SizeEnum$1.XLARGE]: 80
     };
     const fontSizeMap = {
@@ -7292,6 +7292,20 @@ const _sfc_main$b = /* @__PURE__ */ vue.defineComponent({
   props: propsDef$1,
   setup(__props) {
     const props = __props;
+    const theme = vue.ref(document.documentElement.dataset.theme || "");
+    let themeObserver;
+    vue.onMounted(() => {
+      themeObserver = new MutationObserver(() => {
+        theme.value = document.documentElement.dataset.theme || "";
+      });
+      themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["data-theme"]
+      });
+    });
+    vue.onBeforeUnmount(() => {
+      themeObserver == null ? void 0 : themeObserver.disconnect();
+    });
     const colorMap = {
       neutral: {
         color: "#646a73",
@@ -7337,7 +7351,7 @@ const _sfc_main$b = /* @__PURE__ */ vue.defineComponent({
       }
     };
     const customStyle = vue.computed(() => {
-      if (document.documentElement.dataset.theme === "dark") {
+      if (theme.value === "dark") {
         return darkColorMap2[props.color] || darkColorMap2.neutral;
       }
       return colorMap[props.color] || colorMap.neutral;

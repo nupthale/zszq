@@ -5,11 +5,29 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 
 import propsDef from './props';
 
 const props = defineProps(propsDef);
+
+const theme = ref(document.documentElement.dataset.theme || '');
+
+let themeObserver: MutationObserver | undefined;
+
+onMounted(() => {
+  themeObserver = new MutationObserver(() => {
+    theme.value = document.documentElement.dataset.theme || '';
+  });
+  themeObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  });
+});
+
+onBeforeUnmount(() => {
+  themeObserver?.disconnect();
+});
 
 const colorMap = {
   neutral: {
@@ -59,7 +77,7 @@ const darkColorMap = {
 
 const customStyle = computed(() => {
   // 如果html上有data-theme为dark
-  if (document.documentElement.dataset.theme === 'dark') {
+  if (theme.value === 'dark') {
     return darkColorMap[props.color] || darkColorMap.neutral;
   }
 

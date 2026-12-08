@@ -31,7 +31,7 @@ const props = defineProps({
 
 const avatarSizeMap = {
   [SizeEnum.SMALL]: 20,
-  [SizeEnum.DEFAULT]: 24,
+  [SizeEnum.DEFAULT]: 20,
   [SizeEnum.XLARGE]: 80,
 };
 
