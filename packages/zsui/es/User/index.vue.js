@@ -25,7 +25,7 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
     };
     const fontSizeMap = {
       [SizeEnum.SMALL]: 12,
-      [SizeEnum.DEFAULT]: 14,
+      [SizeEnum.DEFAULT]: 12,
       [SizeEnum.XLARGE]: 24
     };
     const sizeRef = computed(() => props.size || SizeEnum.DEFAULT);

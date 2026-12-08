@@ -6791,7 +6791,7 @@ const _sfc_main$d = /* @__PURE__ */ vue.defineComponent({
     };
     const fontSizeMap = {
       [SizeEnum$1.SMALL]: 12,
-      [SizeEnum$1.DEFAULT]: 14,
+      [SizeEnum$1.DEFAULT]: 12,
       [SizeEnum$1.XLARGE]: 24
     };
     const sizeRef = vue.computed(() => props.size || SizeEnum$1.DEFAULT);
@@ -7314,7 +7314,34 @@ const _sfc_main$b = /* @__PURE__ */ vue.defineComponent({
         background: "#f803"
       }
     };
-    const customStyle = vue.computed(() => colorMap[props.color] || colorMap.neutral);
+    const darkColorMap2 = {
+      neutral: {
+        color: "#000",
+        background: "#e0e0e0"
+      },
+      blue: {
+        color: "#000",
+        background: "#25b2e5"
+      },
+      red: {
+        color: "#000",
+        background: "#d14642"
+      },
+      green: {
+        color: "#000",
+        background: "#51ba43"
+      },
+      orange: {
+        color: "#000",
+        background: "#f3871b"
+      }
+    };
+    const customStyle = vue.computed(() => {
+      if (document.documentElement.dataset.theme === "dark") {
+        return darkColorMap2[props.color] || darkColorMap2.neutral;
+      }
+      return colorMap[props.color] || colorMap.neutral;
+    });
     return (_ctx, _cache) => {
       return vue.openBlock(), vue.createElementBlock("div", {
         class: vue.normalizeClass(["zsui-tag", `zsui-tag--${_ctx.size}`]),
