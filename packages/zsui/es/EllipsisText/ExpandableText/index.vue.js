@@ -1,4 +1,4 @@
-import { defineComponent, useCssVars, computed, ref, onMounted, watch, createElementBlock, openBlock, normalizeStyle, Fragment, createElementVNode, renderSlot, createTextVNode, createVNode, toDisplayString, withCtx } from "vue";
+import { defineComponent, useCssVars, computed, ref, onMounted, watch, openBlock, createElementBlock, normalizeStyle, Fragment, createElementVNode, createTextVNode, toDisplayString, createVNode, withCtx, renderSlot } from "vue";
 import _sfc_main$1 from "../../TextButton/index.vue.js";
 /* empty css                          */
 import expandableTextPropsDef from "./props.js";
@@ -12,8 +12,8 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
   props: expandableTextPropsDef,
   setup(__props) {
     useCssVars((_ctx) => ({
-      "4ffb5711": beforeStyle.value,
-      "2114aba7": boxShadowStyle.value
+      "v4ffb5711": beforeStyle.value,
+      "v2114aba7": boxShadowStyle.value
     }));
     const lineHeightMap = {
       12: 20,
@@ -90,9 +90,9 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
                   style: normalizeStyle(foldButtonStyle.value),
                   onClick: _cache[0] || (_cache[0] = ($event) => isFold.value = false)
                 }, {
-                  default: withCtx(() => [
-                    createTextVNode("展开")
-                  ]),
+                  default: withCtx(() => [..._cache[2] || (_cache[2] = [
+                    createTextVNode("展开", -1)
+                  ])]),
                   _: 1
                 }, 8, ["style"])
               ]),
@@ -107,9 +107,9 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
               style: normalizeStyle(foldButtonStyle.value),
               onClick: _cache[1] || (_cache[1] = ($event) => isFold.value = true)
             }, {
-              default: withCtx(() => [
-                createTextVNode("收起")
-              ]),
+              default: withCtx(() => [..._cache[3] || (_cache[3] = [
+                createTextVNode("收起", -1)
+              ])]),
               _: 1
             }, 8, ["style"])
           ]))
