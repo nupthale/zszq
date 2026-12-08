@@ -20,6 +20,11 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
     const props = __props;
     const avatarSizeMap = {
       [SizeEnum.SMALL]: 20,
+      [SizeEnum.DEFAULT]: 24,
+      [SizeEnum.XLARGE]: 80
+    };
+    const avatarLineHeightMap = {
+      [SizeEnum.SMALL]: 20,
       [SizeEnum.DEFAULT]: 20,
       [SizeEnum.XLARGE]: 80
     };
@@ -36,7 +41,7 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
     const avatarSize = computed(() => avatarSizeMap[sizeRef.value]);
     const textStyle = computed(() => ({
       fontSize: `${fontSizeMap[sizeRef.value]}px`,
-      lineHeight: `${avatarSizeMap[sizeRef.value]}px`
+      lineHeight: `${avatarLineHeightMap[sizeRef.value]}px`
     }));
     const avatarStyle = computed(() => ({
       fontSize: `${fontSizeMap[sizeRef.value]}px`,

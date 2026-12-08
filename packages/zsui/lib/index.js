@@ -6794,6 +6794,11 @@ const _sfc_main$d = /* @__PURE__ */ vue.defineComponent({
     const props = __props;
     const avatarSizeMap = {
       [SizeEnum$1.SMALL]: 20,
+      [SizeEnum$1.DEFAULT]: 24,
+      [SizeEnum$1.XLARGE]: 80
+    };
+    const avatarLineHeightMap = {
+      [SizeEnum$1.SMALL]: 20,
       [SizeEnum$1.DEFAULT]: 20,
       [SizeEnum$1.XLARGE]: 80
     };
@@ -6810,7 +6815,7 @@ const _sfc_main$d = /* @__PURE__ */ vue.defineComponent({
     const avatarSize = vue.computed(() => avatarSizeMap[sizeRef.value]);
     const textStyle = vue.computed(() => ({
       fontSize: `${fontSizeMap[sizeRef.value]}px`,
-      lineHeight: `${avatarSizeMap[sizeRef.value]}px`
+      lineHeight: `${avatarLineHeightMap[sizeRef.value]}px`
     }));
     const avatarStyle = vue.computed(() => ({
       fontSize: `${fontSizeMap[sizeRef.value]}px`,
